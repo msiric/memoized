@@ -11,6 +11,7 @@ import { SubscriptionPlan } from '@/lib/prisma-enums'
 import clsx from 'clsx'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 import { enqueueSnackbar } from 'notistack'
 import { useEffect, useRef, useState } from 'react'
 import { HiArrowTopRightOnSquare, HiPower, HiSparkles } from 'react-icons/hi2'
@@ -26,6 +27,14 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
   const { signOut } = useSignOut()
 
   const user = useAuthStore((state) => state.user)
+  const { data: session } = useSession()
+  // The account data loads after the session; until it does, the menu shows
+  // the session's own name and picture instead of an empty button.
+  const profile = {
+    name: user?.name ?? session?.user?.name ?? '',
+    email: user?.email ?? session?.user?.email ?? '',
+    image: user?.image ?? session?.user?.image ?? null,
+  }
   const currentLessonProgress = useContentStore(
     (state) => state.currentLessonProgress,
   )
@@ -44,7 +53,7 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
   const dropdownRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
 
-  const userInitials = getInitials(user?.name ?? '')
+  const userInitials = getInitials(profile.name)
 
   const handleStripePortalRequest = async () => {
     try {
@@ -83,8 +92,8 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
     <>
       {/* User info */}
       <div className="border-b border-zinc-800 px-4 py-3">
-        <p className="truncate text-sm font-medium text-white">{user?.name}</p>
-        <p className="truncate text-xs text-zinc-500">{user?.email}</p>
+        <p className="truncate text-sm font-medium text-white">{profile.name}</p>
+        <p className="truncate text-xs text-zinc-500">{profile.email}</p>
       </div>
 
       {/* Progress section */}
@@ -165,11 +174,11 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
           className="flex w-full items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-zinc-700/30"
         >
           <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-zinc-600 to-zinc-700 ring-2 ring-zinc-600/50">
-            {user?.image ? (
+            {profile.image ? (
               <Image
                 alt="Avatar"
                 className="h-full w-full object-cover"
-                src={user.image}
+                src={profile.image}
                 height={44}
                 width={44}
               />
@@ -178,8 +187,8 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
             )}
           </div>
           <div className="min-w-0 flex-1 text-left">
-            <p className="truncate text-[15px] font-semibold tracking-tight text-white">{user?.name}</p>
-            <p className="truncate text-[13px] text-zinc-500">{user?.email}</p>
+            <p className="truncate text-[15px] font-semibold tracking-tight text-white">{profile.name}</p>
+            <p className="truncate text-[13px] text-zinc-500">{profile.email}</p>
           </div>
           <div className={clsx(
             'flex h-7 w-7 items-center justify-center rounded-full transition-all duration-300',
@@ -279,11 +288,11 @@ export const UserDropdown = ({ isMobile = false, ...props }) => {
         onClick={() => setOpen(!open)}
       >
         <span className="sr-only">Open user menu</span>
-        {user?.image ? (
+        {profile.image ? (
           <Image
             alt="Avatar"
             className={clsx('rounded-full', userInitials && 'mr-2')}
-            src={user.image}
+            src={profile.image}
             height={20}
             width={20}
             style={{
