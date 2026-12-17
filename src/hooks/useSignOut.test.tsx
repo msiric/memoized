@@ -5,7 +5,7 @@ import { useContentStore } from '@/contexts/progress'
 import { useAuthStore } from '@/contexts/auth'
 import { signOut } from 'next-auth/react'
 
-vi.mock('next-auth/react', () => ({ signOut: vi.fn() }))
+vi.mock('next-auth/react', () => ({ signOut: vi.fn(() => Promise.resolve()) }))
 afterEach(cleanup)
 
 it('clears personal client history and pending saves immediately on sign-out', () => {
@@ -23,5 +23,6 @@ it('clears personal client history and pending saves immediately on sign-out', (
   expect(state.completedProblems.size).toBe(0)
   expect(state.finishProblemSave('a', 'other', token, true)).toBe(false)
   expect(useAuthStore.getState().user).toBeNull()
+  expect(useAuthStore.getState().signingOut).toBe(true)
   expect(signOut).toHaveBeenCalled()
 })
