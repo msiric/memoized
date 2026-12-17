@@ -14,6 +14,8 @@ import GoogleProvider from 'next-auth/providers/google'
 const GITHUB_ID = process.env.AUTH_GITHUB_ID ?? ''
 const GITHUB_SECRET = process.env.AUTH_GITHUB_SECRET ?? ''
 
+export const GITHUB_ISSUER = 'https://github.com/login/oauth'
+
 const GOOGLE_ID = process.env.AUTH_GOOGLE_ID ?? ''
 const GOOGLE_SECRET = process.env.AUTH_GOOGLE_SECRET ?? ''
 
@@ -22,6 +24,12 @@ export const authOptions: AuthOptions = {
     GithubProvider({
       clientId: GITHUB_ID,
       clientSecret: GITHUB_SECRET,
+      // GitHub now returns its issuer (`iss`, RFC 9207) on the sign-in
+      // callback, and openid-client rejects an `iss` unless the provider names
+      // the issuer it expects: every GitHub sign-in failed with "issuer must
+      // be configured on the issuer". The value is GitHub's published one
+      // (https://github.com/login/oauth/.well-known/openid-configuration).
+      issuer: GITHUB_ISSUER,
     }),
     GoogleProvider({
       clientId: GOOGLE_ID,
