@@ -336,6 +336,13 @@ export function Code({
         '`Code` children must be a string when nested inside a `CodeGroup`.',
       )
     }
+    // Only a fence with a language goes through Shiki, which escapes the code
+    // and returns HTML (`rehypeShiki`). A fence without one arrives as the raw
+    // source: as HTML, a `<script>` in an example would run and `<scope>`
+    // would vanish, so it prints as text.
+    if (!props.className?.includes('language-')) {
+      return <code {...props}>{children}</code>
+    }
     return <code {...props} dangerouslySetInnerHTML={{ __html: children }} />
   }
 
