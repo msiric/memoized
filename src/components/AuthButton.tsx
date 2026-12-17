@@ -17,7 +17,9 @@ export const AuthButton = ({ isMobile = false, className, ...props }: AuthButton
 
   const { signOut } = useSignOut()
 
-  const isLoading = session === undefined
+  const signingOut = useAuthStore((state) => state.signingOut)
+  const isLoading = session === undefined || signingOut
+  const loadingLabel = signingOut ? 'Signing out' : 'Loading'
 
   const handleClick = () => {
     if (session) {
@@ -35,13 +37,13 @@ export const AuthButton = ({ isMobile = false, className, ...props }: AuthButton
           className
         )}>
           <div className="flex h-11 w-11 animate-pulse items-center justify-center rounded-full bg-zinc-700" />
-          <span className="text-[15px] font-semibold text-zinc-400">Loading...</span>
+          <span className="text-[15px] font-semibold text-zinc-400">{loadingLabel}...</span>
         </div>
       )
     }
     return (
-      <Button {...props} className={className} disabled={true}>
-        Loading
+      <Button {...props} className={className} disabled={true} aria-busy={true}>
+        {loadingLabel}
       </Button>
     )
   }
