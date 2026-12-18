@@ -30,6 +30,14 @@ describe('Search metadata contract', () => {
     expect(meta.robots).toEqual({ index: false, follow: true })
     expect(resourcePath('intro')).toBe('/resources')
   })
+  it('leads the home title with the brand, so a search for the name matches it', async () => {
+    const { metadata } = await import('@/app/page')
+    expect(metadata.title).toEqual({
+      absolute: 'Memoized: JavaScript & TypeScript Interview Prep',
+    })
+    expect(metadata.description).toMatch(/^Memoized is /)
+    expect(metadata.alternates?.canonical).toBe('https://www.memoized.io/')
+  })
   it('does not index preview deployments even for otherwise public content', () => {
     vi.stubEnv('VERCEL_ENV', 'preview')
     expect(

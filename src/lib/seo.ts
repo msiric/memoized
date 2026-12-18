@@ -18,15 +18,18 @@ export function pageMetadata({
   description,
   path,
   index = true,
+  brandFirst = false,
 }: {
   title: string
   description: string
   path: string
   index?: boolean
+  /** "Memoized: title" (the home page, so a search for the name matches its title's start). */
+  brandFirst?: boolean
 }): Metadata {
   const url = siteUrl(path)
   return {
-    title: { absolute: `${title} | ${APP_NAME}` },
+    title: { absolute: brandFirst ? `${APP_NAME}: ${title}` : `${title} | ${APP_NAME}` },
     description,
     alternates: { canonical: url },
     robots: { index: index && !isPreviewDeployment(), follow: true },
