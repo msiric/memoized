@@ -5,8 +5,11 @@ import {
   findAccount,
   findAccountWithUserByProviderAccountId,
 } from '@/services/account'
+import { SIGN_IN_PATH } from '@/lib/auth-errors'
+import { createAuthLogger } from '@/lib/auth-logger'
 import { AuthProvider } from '@/types'
 import { isProduction } from '@/utils/helpers'
+import * as Sentry from '@sentry/nextjs'
 import NextAuth, { AuthOptions } from 'next-auth'
 import GithubProvider from 'next-auth/providers/github'
 import GoogleProvider from 'next-auth/providers/google'
@@ -39,6 +42,20 @@ export const authOptions: AuthOptions = {
   session: {
     strategy: 'jwt',
   },
+  // A failed or unfinished sign-in comes back to our own page with a reason,
+  // not NextAuth's built-in one.
+  pages: {
+    signIn: SIGN_IN_PATH,
+    error: SIGN_IN_PATH,
+  },
+  logger: createAuthLogger((error, { code, provider }) => {
+    // Sent straight away (not after a dynamic import) so it is queued before
+    // the request ends and Sentry flushes.
+    if (!isProduction()) return
+    Sentry.captureException(error, {
+      tags: { area: 'auth', auth_code: code, auth_provider: provider },
+    })
+  }),
   secret: process.env.NEXTAUTH_SECRET ?? '',
   callbacks: {
     async session({ session, token }) {
