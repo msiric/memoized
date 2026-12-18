@@ -1,5 +1,5 @@
 import { Providers } from '@/app/providers'
-import { APP_NAME } from '@/constants'
+import { APP_NAME, BRAND_SOCIAL_LINKS } from '@/constants'
 import '@/styles/tailwind.css'
 import { type Metadata } from 'next'
 import NextTopLoader from 'nextjs-toploader'
@@ -79,10 +79,7 @@ export default function RootLayout({
                 logo: `${url}/images/brand/logo-dark.png`,
                 // Confirmed official profiles only (owner decision O6).
                 sameAs: [
-                  'https://x.com/memoizedio',
-                  'https://www.linkedin.com/company/memoizedio',
-                  'https://www.facebook.com/profile.php?id=61597866115460',
-                  'https://www.instagram.com/memoizedio',
+                  ...Object.values(BRAND_SOCIAL_LINKS),
                   'https://github.com/msiric/memoized',
                 ],
               },
