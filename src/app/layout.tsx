@@ -85,11 +85,6 @@ export default function RootLayout({
                   'https://www.instagram.com/memoizedio',
                   'https://github.com/msiric/memoized',
                 ],
-                founder: {
-                  '@type': 'Person',
-                  name: 'Mario Siric',
-                  sameAs: ['https://github.com/msiric'],
-                },
               },
             ],
           }}
