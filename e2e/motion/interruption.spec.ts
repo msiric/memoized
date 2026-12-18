@@ -1,6 +1,6 @@
 import { test, type Page } from '@playwright/test'
 import { motionsAfter } from './analyze'
-import { EL, LK, animated, animatedGlyphs, hydrateListKeys, mark, openGallery, save, startRec, stopRec, strictCheck } from './helpers'
+import { EL, LK, animated, animatedGlyphs, hydrateListKeys, mark, markAndClick, openGallery, save, startRec, stopRec, strictCheck } from './helpers'
 import { diffGlyphs, snap } from './settle'
 import { motionRules } from '../../src/components/visualizations/primitives/tokens-v3'
 
@@ -54,15 +54,15 @@ type Strict = { instant?: string[]; burst?: string[]; maxGlyphs?: Record<string,
 async function scenario(
   page: Page,
   name: string,
-  act: (m: (label: string) => Promise<void>) => Promise<void>,
+  act: (m: (label: string, at?: number) => Promise<void>) => Promise<void>,
   refStep?: number | (() => Promise<number>),
   strict: Strict = {},
 ) {
   const marks: Record<string, number> = {}
   await startRec(page, EL)
   await page.waitForTimeout(50)
-  await act(async (label) => {
-    marks[label] = await mark(page)
+  await act(async (label, at) => {
+    marks[label] = at ?? (await mark(page))
   })
   await page.waitForTimeout(900)
   const cap = await stopRec(page)
@@ -195,8 +195,10 @@ test('event-loop interruptions', async ({ page }) => {
     await m('next')
     await page.keyboard.press('ArrowRight')
     await page.waitForTimeout(80)
-    await m('preset')
-    await f.getByRole('radio', { name: 'Drain' }).click()
+    // Marked and clicked in one task: a separate mark can precede a Playwright
+    // click by a few hundred ms on a loaded runner, and the Next's own caption
+    // landing in that gap was blamed on the preset switch.
+    await m('preset', await markAndClick(f.getByRole('radio', { name: 'Drain' })))
   }, undefined, { instant: ['preset'] })
   results['preset-mid-transition-after'] = { preset: await f.getAttribute('data-viz-preset'), step: await f.getAttribute('data-viz-step') }
   await f.getByRole('radio', { name: 'Basics' }).click()

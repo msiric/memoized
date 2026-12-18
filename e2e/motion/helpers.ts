@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
 import { RECORDER } from './recorder'
@@ -87,6 +87,18 @@ export async function startRec(page: Page, root: string) {
 }
 export async function mark(page: Page): Promise<number> {
   return page.evaluate(() => (window as any).__vizRec.mark())
+}
+/**
+ * Marks and clicks in one task, so the mark is the click's own time. A
+ * Playwright click waits for actionability first, which on a loaded runner can
+ * put it hundreds of ms after a separate `mark`.
+ */
+export async function markAndClick(target: Locator): Promise<number> {
+  return target.evaluate((el) => {
+    const at = (window as any).__vizRec.mark() as number
+    ;(el as HTMLElement).click()
+    return at
+  })
 }
 export async function stopRec(page: Page): Promise<Capture> {
   return page.evaluate(() => (window as any).__vizRec.stop())
