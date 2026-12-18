@@ -9,8 +9,9 @@ import { CatalogStatsProvider } from '@/components/CatalogStatsProvider'
 
 export const metadata = pageMetadata({
   title: 'JavaScript & TypeScript Interview Prep',
-  description: 'Prepare for JavaScript and TypeScript interviews with free theory and coding practice, worked explanations, and a structured curriculum.',
+  description: 'Memoized is a JavaScript and TypeScript interview prep course: free theory and coding practice, worked explanations, and a structured curriculum.',
   path: '/',
+  brandFirst: true,
 })
 
 // Revalidate hourly for Stripe coupon changes.
