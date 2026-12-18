@@ -13,7 +13,7 @@ export const MinimalLayout = ({
 }) => {
   return (
     <section className="bg-white dark:bg-zinc-900">
-      <div className="mx-6 mt-4 flex flex-col items-center justify-between gap-4 xs:flex-row">
+      <div className="mx-6 mt-4 flex flex-col items-center justify-between gap-4 sm:flex-row">
         <div>
           <Link href="/" aria-label="Home">
             <Logo className="h-6" />
