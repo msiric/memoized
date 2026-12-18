@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 
-import { BLOG_PREFIX, SUPPORT_EMAIL } from '@/constants'
+import { BLOG_PREFIX, BRAND_SOCIAL_LINKS, SUPPORT_EMAIL } from '@/constants'
+import type { IconType } from 'react-icons'
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
 import { useAuthStore } from '@/contexts/auth'
 import { useAccess } from '@/hooks/useAccess'
 import { usePages } from '@/hooks/usePages'
@@ -23,41 +25,35 @@ function FooterPageNavigation() {
   return <PageNavigation previousPage={previousPage} nextPage={nextPage} />
 }
 
-function XIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" {...props}>
-      <path d="M11.1527 8.92804L16.2525 3H15.044L10.6159 8.14724L7.07919 3H3L8.34821 10.7835L3 17H4.20855L8.88474 11.5643L12.6198 17H16.699L11.1524 8.92804H11.1527ZM9.49748 10.8521L8.95559 10.077L4.644 3.90978H6.50026L9.97976 8.88696L10.5216 9.66202L15.0446 16.1316H13.1883L9.49748 10.8524V10.8521Z" />
-    </svg>
-  )
-}
-
-function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" {...props}>
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M10 1.667c-4.605 0-8.334 3.823-8.334 8.544 0 3.78 2.385 6.974 5.698 8.106.417.075.573-.182.573-.406 0-.203-.011-.875-.011-1.592-2.093.397-2.635-.522-2.802-1.002-.094-.246-.5-1.005-.854-1.207-.291-.16-.708-.556-.01-.567.656-.01 1.124.62 1.281.876.75 1.292 1.948.93 2.427.705.073-.555.291-.93.531-1.143-1.854-.213-3.791-.95-3.791-4.218 0-.929.322-1.698.854-2.296-.083-.214-.375-1.09.083-2.265 0 0 .698-.224 2.292.876a7.576 7.576 0 0 1 2.083-.288c.709 0 1.417.096 2.084.288 1.593-1.11 2.291-.875 2.291-.875.459 1.174.167 2.05.084 2.263.53.599.854 1.357.854 2.297 0 3.278-1.948 4.005-3.802 4.219.302.266.563.78.563 1.58 0 1.143-.011 2.061-.011 2.35 0 .224.156.491.573.405a8.365 8.365 0 0 0 4.11-3.116 8.707 8.707 0 0 0 1.567-4.99c0-4.721-3.73-8.545-8.334-8.545Z"
-      />
-    </svg>
-  )
-}
-
-
-function SocialLink({
-  href,
-  icon: Icon,
-  children,
-}: {
+const SOCIAL_LINKS: {
   href: string
-  icon: React.ComponentType<{ className?: string }>
-  children: React.ReactNode
-}) {
+  label: string
+  icon: IconType
+}[] = [
+  { href: BRAND_SOCIAL_LINKS.x, label: 'Memoized on X', icon: FaXTwitter },
+  { href: BRAND_SOCIAL_LINKS.linkedin, label: 'Memoized on LinkedIn', icon: FaLinkedinIn },
+  { href: BRAND_SOCIAL_LINKS.instagram, label: 'Memoized on Instagram', icon: FaInstagram },
+  { href: BRAND_SOCIAL_LINKS.facebook, label: 'Memoized on Facebook', icon: FaFacebookF },
+]
+
+function SocialLinks() {
   return (
-    <Link href={href} className="group">
-      <span className="sr-only">{children}</span>
-      <Icon className="h-5 w-5 fill-zinc-700 transition group-hover:fill-zinc-900 dark:group-hover:fill-zinc-500" />
-    </Link>
+    <ul className="flex items-center justify-center gap-1 sm:justify-end" aria-label="Memoized on social media">
+      {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+        <li key={href}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-900/5 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-400 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"
+          >
+            <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -78,20 +74,9 @@ function SmallPrint() {
           &copy; Copyright {new Date().getFullYear()}. All rights reserved.
         </p>
       </div>
-      <div className="flex flex-col">
-        <div className="flex justify-center gap-4">
-          <span className="p-2">
-            <SocialLink href="https://x.com/oiramciris" icon={XIcon}>
-              Follow on X
-            </SocialLink>
-          </span>
-          <span className="p-2">
-            <SocialLink href="https://github.com/msiric" icon={GitHubIcon}>
-              Follow on GitHub
-            </SocialLink>
-          </span>
-        </div>
-        <div className="flex gap-4">
+      <div className="flex flex-col gap-1">
+        <SocialLinks />
+        <div className="flex justify-center gap-4 sm:justify-end">
           <Link
             className="p-2 text-xs text-zinc-600 dark:text-zinc-400"
             href={BLOG_PREFIX}
