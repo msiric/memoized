@@ -9,6 +9,7 @@ import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { getSiteUrl } from '@/config/env'
 import { isPreviewDeployment } from '@/lib/seo'
 
+const SITE_ALTERNATE_NAMES = ['Memoized.io']
 const description = 'Prepare for JavaScript and TypeScript interviews with theory and coding problems, worked explanations, and data-structure practice.'
 
 export const metadata: Metadata = {
@@ -63,6 +64,8 @@ export default function RootLayout({
                 '@id': `${url}/#website`,
                 url,
                 name: APP_NAME,
+                // Google's site name: the brand, and the domain people type.
+                alternateName: SITE_ALTERNATE_NAMES,
                 description,
                 publisher: { '@id': `${url}/#organization` },
               },
@@ -71,6 +74,8 @@ export default function RootLayout({
                 '@id': `${url}/#organization`,
                 url,
                 name: APP_NAME,
+                alternateName: SITE_ALTERNATE_NAMES,
+                description,
                 logo: `${url}/images/brand/logo-dark.png`,
                 // Confirmed official profiles only (owner decision O6).
                 sameAs: ['https://github.com/msiric/memoized'],
