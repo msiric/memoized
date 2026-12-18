@@ -78,7 +78,13 @@ export default function RootLayout({
                 description,
                 logo: `${url}/images/brand/logo-dark.png`,
                 // Confirmed official profiles only (owner decision O6).
-                sameAs: ['https://github.com/msiric/memoized'],
+                sameAs: [
+                  'https://x.com/memoizedio',
+                  'https://www.linkedin.com/company/memoizedio',
+                  'https://www.facebook.com/profile.php?id=61597866115460',
+                  'https://www.instagram.com/memoizedio',
+                  'https://github.com/msiric/memoized',
+                ],
                 founder: {
                   '@type': 'Person',
                   name: 'Mario Siric',
