@@ -166,4 +166,28 @@ describe('NextAuth Configuration', () => {
       expect(result).toEqual(token)
     })
   })
+
+  describe('failed sign-ins', () => {
+    it('land on our own sign-in page, not the built-in one', () => {
+      expect(authOptions.pages).toEqual({ signIn: '/sign-in', error: '/sign-in' })
+    })
+
+    it('are reported to Sentry with their code and provider', () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const cause = new Error('issuer must be configured on the issuer')
+
+      authOptions.logger!.error!('OAUTH_CALLBACK_ERROR', {
+        error: cause,
+        providerId: 'github',
+      } as never)
+
+      expect(Sentry.captureException).toHaveBeenCalledWith(cause, {
+        tags: {
+          area: 'auth',
+          auth_code: 'OAUTH_CALLBACK_ERROR',
+          auth_provider: 'github',
+        },
+      })
+    })
+  })
 })
