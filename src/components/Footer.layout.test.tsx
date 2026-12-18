@@ -48,4 +48,21 @@ describe('reader footer layout', () => {
     const { container } = render(<Footer />)
     expect(container.querySelector('footer')).toHaveClass('sm:px-6', 'lg:px-8')
   })
+
+  it('links only the official Memoized social profiles, opening in a new tab', () => {
+    render(<Footer />)
+    const list = screen.getByRole('list', { name: 'Memoized on social media' })
+    const links = [...list.querySelectorAll('a')]
+    expect(links.map(link => link.getAttribute('aria-label'))).toEqual([
+      'Memoized on X',
+      'Memoized on LinkedIn',
+      'Memoized on Instagram',
+      'Memoized on Facebook',
+    ])
+    for (const link of links) {
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(link.getAttribute('href')).not.toMatch(/oiramciris|github\.com\/msiric$/)
+    }
+  })
 })

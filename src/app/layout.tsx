@@ -1,5 +1,5 @@
 import { Providers } from '@/app/providers'
-import { APP_NAME } from '@/constants'
+import { APP_NAME, BRAND_SOCIAL_LINKS } from '@/constants'
 import '@/styles/tailwind.css'
 import { type Metadata } from 'next'
 import NextTopLoader from 'nextjs-toploader'
@@ -78,12 +78,10 @@ export default function RootLayout({
                 description,
                 logo: `${url}/images/brand/logo-dark.png`,
                 // Confirmed official profiles only (owner decision O6).
-                sameAs: ['https://github.com/msiric/memoized'],
-                founder: {
-                  '@type': 'Person',
-                  name: 'Mario Siric',
-                  sameAs: ['https://github.com/msiric'],
-                },
+                sameAs: [
+                  ...Object.values(BRAND_SOCIAL_LINKS),
+                  'https://github.com/msiric/memoized',
+                ],
               },
             ],
           }}

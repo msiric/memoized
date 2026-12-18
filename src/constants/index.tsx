@@ -6,6 +6,14 @@ export const SUPPORT_EMAIL = 'support@memoized.io'
 export const INFO_EMAIL = 'info@memoized.io'
 export const FEEDBACK_EMAIL = 'feedback@memoized.io'
 
+/** Official Memoized brand profiles (owner decision O6). */
+export const BRAND_SOCIAL_LINKS = {
+  x: 'https://x.com/memoizedio',
+  linkedin: 'https://www.linkedin.com/company/memoizedio',
+  instagram: 'https://www.instagram.com/memoizedio',
+  facebook: 'https://www.facebook.com/profile.php?id=61597866115460',
+} as const
+
 export const COURSES_PREFIX = '/courses'
 export const PROBLEMS_PREFIX = '/problems'
 export const RESOURCES_PREFIX = '/resources'
