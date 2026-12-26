@@ -59,7 +59,7 @@ const CourseProgress = ({
         <span className={`text-md font-bold ${colorClass}`}>
           {formatPercentage(percentage)}%
         </span>
-        <span className="text-zinc-610 block text-xs dark:text-zinc-400">
+        <span className="block whitespace-nowrap text-xs text-zinc-600 dark:text-zinc-400">
           {label}
         </span>
       </div>
@@ -227,7 +227,7 @@ export const CourseCard = ({
             <CourseProgress
               percentage={problemProgressPercentage}
               colorClass="text-indigo-600 dark:text-indigo-500"
-              label="all problems"
+              label="problems"
             />
           </div>
         </div>
