@@ -11,7 +11,7 @@ type EventData = {
   content_id?: string
   content_type?: 'THEORY' | 'CODING' | 'lesson'
   provider?: 'google' | 'github' | 'email'
-  source?: 'practice' | 'lesson' | 'premium_preview' | 'sign_in' | 'pricing'
+  source?: 'practice' | 'lesson' | 'premium_preview' | 'premium_preview_footer' | 'sign_in' | 'pricing'
 }
 
 export function productionAnalyticsAllowed(
